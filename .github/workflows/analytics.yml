@@ -1,0 +1,64 @@
+name: App Analytics
+
+# App Store Connect App Analytics（インプレッション / プロダクトページ表示 /
+# ダウンロード流入元）の自動取得。毎日 11:40 JST に実行し、取れたら
+# reports/analytics/ にコミットする。
+# 初回は analyticsReportRequests（ONGOING）の作成から生成まで1〜2日かかるため、
+# その間は「生成待ち」として正常終了する。
+#
+# 必要な設定（リポジトリ Settings → Secrets and variables → Actions）:
+#   Secrets: APP_STORE_CONNECT_API_KEY_ID / APP_STORE_CONNECT_API_ISSUER_ID /
+#            APP_STORE_CONNECT_API_KEY_CONTENT
+#   ※ リクエスト作成には Admin ロールの API キーが必要
+on:
+  schedule:
+    - cron: '40 2 * * *' # 11:40 JST
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: app-analytics
+  cancel-in-progress: false
+
+jobs:
+  fetch:
+    name: Fetch analytics reports
+    runs-on: ubuntu-latest
+    env:
+      ASC_KEY_ID: ${{ secrets.APP_STORE_CONNECT_API_KEY_ID }}
+      ASC_ISSUER_ID: ${{ secrets.APP_STORE_CONNECT_API_ISSUER_ID }}
+      ASC_KEY_CONTENT: ${{ secrets.APP_STORE_CONNECT_API_KEY_CONTENT }}
+    steps:
+      - name: Check out
+        uses: actions/checkout@v4
+
+      - name: Fetch analytics
+        run: python3 scripts/fetch_analytics.py
+
+      - name: Commit reports
+        if: always()
+        run: |
+          git config user.name "musehsh9-a11y"
+          git config user.email "musehsh9@gmail.com"
+          if [ ! -d reports/analytics ]; then
+            echo "No analytics directory yet. Nothing to commit."
+            exit 0
+          fi
+          git add reports/analytics
+          if git diff --cached --quiet; then
+            echo "No new analytics data to commit."
+          else
+            git commit -m "App Analytics report (auto)"
+            git push
+          fi
+
+      - name: Upload artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: app-analytics-${{ github.run_id }}
+          path: reports/analytics
+          if-no-files-found: ignore
+          retention-days: 90
