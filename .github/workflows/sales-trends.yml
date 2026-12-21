@@ -1,0 +1,74 @@
+name: Sales and Trends
+
+# App Store Connect「販売およびトレンド」日次レポートの自動取得。
+# 毎日 11:30 JST に前日分を取りに行き、取れたら reports/sales/ にコミットする。
+# レポートはベンダー（開発者アカウント）単位なので、この1本で全アプリ分が取れる。
+#
+# 必要な設定（リポジトリ Settings → Secrets and variables → Actions）:
+#   Secrets（登録済み・TestFlightと共用）:
+#     APP_STORE_CONNECT_API_KEY_ID / APP_STORE_CONNECT_API_ISSUER_ID /
+#     APP_STORE_CONNECT_API_KEY_CONTENT
+#   Variables（未登録だと認証確認だけ行って終了する）:
+#     ASC_VENDOR_NUMBER : ベンダー番号（App Store Connect「販売およびトレンド」画面の数字）
+on:
+  schedule:
+    - cron: '30 2 * * *' # 11:30 JST
+  workflow_dispatch:
+    inputs:
+      report_date:
+        description: '取得する日 (YYYY-MM-DD、空なら直近で取れる日)'
+        required: false
+        type: string
+      vendor_number:
+        description: 'ベンダー番号の一時指定 (Variables 未登録時のテスト用)'
+        required: false
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sales-trends
+  cancel-in-progress: false
+
+jobs:
+  fetch:
+    name: Fetch daily sales report
+    runs-on: ubuntu-latest
+    env:
+      ASC_KEY_ID: ${{ secrets.APP_STORE_CONNECT_API_KEY_ID }}
+      ASC_ISSUER_ID: ${{ secrets.APP_STORE_CONNECT_API_ISSUER_ID }}
+      ASC_KEY_CONTENT: ${{ secrets.APP_STORE_CONNECT_API_KEY_CONTENT }}
+      ASC_VENDOR_NUMBER: ${{ inputs.vendor_number || vars.ASC_VENDOR_NUMBER || secrets.ASC_VENDOR_NUMBER }}
+      REPORT_DATE: ${{ inputs.report_date }}
+    steps:
+      - name: Check out
+        uses: actions/checkout@v4
+
+      - name: Fetch report
+        run: python3 scripts/fetch_sales_trends.py
+
+      - name: Commit reports
+        run: |
+          git config user.name "musehsh9-a11y"
+          git config user.email "musehsh9@gmail.com"
+          if [ ! -d reports/sales ]; then
+            echo "No report directory yet (no data fetched). Nothing to commit."
+            exit 0
+          fi
+          git add reports/sales
+          if git diff --cached --quiet; then
+            echo "No new report data to commit."
+          else
+            git commit -m "Sales and Trends report (auto)"
+            git push
+          fi
+
+      - name: Upload artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sales-trends-${{ github.run_id }}
+          path: reports/sales
+          if-no-files-found: ignore
+          retention-days: 90
