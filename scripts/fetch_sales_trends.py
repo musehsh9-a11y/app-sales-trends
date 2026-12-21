@@ -93,7 +93,12 @@ def api_get(token: str, path: str, params: dict | None = None):
     url = API_BASE + path
     if params:
         url += "?" + urllib.parse.urlencode(params)
-    req = urllib.request.Request(url, headers={"Authorization": f"Bearer {token}"})
+    # salesReports は gzip レポートを返すため Accept: application/a-gzip が必須
+    # (application/json だと HTTP 406 NOT_ACCEPTABLE になる)
+    accept = "application/a-gzip" if path == "/v1/salesReports" else "application/json"
+    req = urllib.request.Request(
+        url, headers={"Authorization": f"Bearer {token}", "Accept": accept}
+    )
     try:
         with urllib.request.urlopen(req, timeout=60) as resp:
             return resp.status, resp.read()
