@@ -85,9 +85,40 @@
 - [discovery] Impression / App Store browse: 2
 - [discovery] Impression / App Store search: 6
 ### 高速料金計算 - マップから検索
-- [discovery] Impression / App Store browse: 50
+- [discovery] Impression / App Store browse: 52
 - [discovery] Impression / App Store search: 38
 - [discovery] Page view / App Store search: 1
 - [discovery] Page view / Web referrer: 1
 - [discovery] Tap / App Store browse: 7
+
+## 2026-12-23
+### HYGames
+- [discovery] Impression / App Store browse: 1
+- [discovery] Impression / App Store search: 21
+### TOSHES
+- [discovery] Impression / App Store browse: 4
+- [discovery] Impression / App Store search: 3
+### コンビニ新商品スワイプ
+- [discovery] Impression / App Store browse: 1
+- [discovery] Impression / App Store search: 23
+### 万能計算機@ 式が見れる電卓
+- [discovery] Impression / App Store browse: 1
+- [discovery] Impression / App Store search: 25
+- [discovery] Page view / App Store browse: 3
+- [discovery] Page view / App Store search: 1
+- [discovery] Tap / App Store search: 1
+### 懸賞カレンダー
+- [discovery] Impression / App Store browse: 3
+- [discovery] Impression / App Store search: 10
+- [discovery] Page view / App Store browse: 1
+- [discovery] Page view / App Store search: 1
+- [discovery] Page view / App referrer: 1
+### 高速料金計算 - マップから検索
+- [discovery] Impression / App Store browse: 31
+- [discovery] Impression / App Store search: 67
+- [discovery] Page view / App Store browse: 3
+- [discovery] Page view / App Store search: 4
+- [discovery] Page view / App referrer: 1
+- [discovery] Tap / App Store browse: 3
+- [discovery] Tap / App Store search: 5
 
