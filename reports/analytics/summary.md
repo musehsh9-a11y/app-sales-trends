@@ -166,3 +166,22 @@
 - [discovery] Page view / App referrer: 2
 - [discovery] Tap / App Store browse: 2
 
+## 2026-12-26
+### HYGames
+- [discovery] Impression / App Store search: 18
+### TOSHES
+- [discovery] Impression / App Store search: 4
+### コンビニ新商品スワイプ
+- [discovery] Impression / App Store search: 24
+- [discovery] Tap / App Store search: 1
+### 万能計算機@ 式が見れる電卓
+- [discovery] Impression / App Store browse: 1
+- [discovery] Impression / App Store search: 37
+- [discovery] Tap / App Store search: 1
+### 懸賞カレンダー
+- [discovery] Impression / App Store search: 8
+### 高速料金計算 - マップから検索
+- [discovery] Impression / App Store browse: 9
+- [discovery] Impression / App Store search: 120
+- [discovery] Page view / App Store search: 2
+
