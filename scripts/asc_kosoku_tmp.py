@@ -111,7 +111,18 @@ elif mode == "attach":
 elif mode == "age":
     versions = get_version()
     ver = [v for v in versions if v["attributes"].get("versionString") == "1.0"][0]
-    code, data = call("GET", f"/v1/appStoreVersions/{ver['id']}/ageRatingDeclaration")
+    code, data = call("GET", f"/v1/apps/{APP_ID}/ageRatingDeclaration")
+    if code != 200:
+        show("GET app ageRatingDeclaration", code, data)
+        code, data = call("GET", f"/v1/appInfos?filter[app]={APP_ID}&limit=5")
+        show("GET appInfos", code, data)
+        for info in data.get("data", []):
+            print("APPINFO", info["id"], info["attributes"].get("appStoreState"))
+            c2, d2 = call("GET", f"/v1/appInfos/{info['id']}/ageRatingDeclaration")
+            show("GET appInfo ageRatingDeclaration", c2, d2)
+            if c2 == 200:
+                code, data = c2, d2
+                break
     show("GET ageRatingDeclaration", code, data)
     decl = data.get("data") or {}
     if decl.get("id"):
