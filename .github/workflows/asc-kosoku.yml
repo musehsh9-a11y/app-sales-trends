@@ -1,0 +1,23 @@
+name: ASC Kosoku (temporary)
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "status / withdraw / attach / age / submit"
+        required: true
+        default: "status"
+      arg:
+        description: "build number for attach"
+        required: false
+        default: ""
+jobs:
+  asc:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run ASC ops
+        env:
+          ASC_KEY_ID: ${{ secrets.APP_STORE_CONNECT_API_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.APP_STORE_CONNECT_API_ISSUER_ID }}
+          ASC_KEY_CONTENT: ${{ secrets.APP_STORE_CONNECT_API_KEY_CONTENT }}
+        run: python3 scripts/asc_kosoku_tmp.py "${{ inputs.mode }}" "${{ inputs.arg }}"
