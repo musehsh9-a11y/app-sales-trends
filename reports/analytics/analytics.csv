@@ -125,7 +125,7 @@ date,app,report,event,source_type,counts
 2026-12-27,TOSHES,discovery,Impression,App Store search,5
 2026-12-27,TOSHES,discovery,Page view,App Store search,1
 2026-12-27,コンビニ新商品スワイプ,discovery,Impression,App Store browse,1
-2026-12-27,コンビニ新商品スワイプ,discovery,Impression,App Store search,17
+2026-12-27,コンビニ新商品スワイプ,discovery,Impression,App Store search,18
 2026-12-27,万能計算機@ 式が見れる電卓,discovery,Impression,App Store browse,9
 2026-12-27,万能計算機@ 式が見れる電卓,discovery,Impression,App Store search,25
 2026-12-27,万能計算機@ 式が見れる電卓,discovery,Page view,App Store browse,3
@@ -140,3 +140,25 @@ date,app,report,event,source_type,counts
 2026-12-27,高速料金計算 - マップから検索,discovery,Page view,App referrer,3
 2026-12-27,高速料金計算 - マップから検索,discovery,Page view,Web referrer,1
 2026-12-27,高速料金計算 - マップから検索,discovery,Tap,App Store browse,3
+2026-12-28,HYGames,discovery,Impression,App Store search,14
+2026-12-28,コンビニ新商品スワイプ,discovery,Impression,App Store search,26
+2026-12-28,万能計算機@ 式が見れる電卓,discovery,Impression,App Store browse,2
+2026-12-28,万能計算機@ 式が見れる電卓,discovery,Impression,App Store search,30
+2026-12-28,万能計算機@ 式が見れる電卓,discovery,Page view,App Store search,2
+2026-12-28,懸賞カレンダー,discovery,Impression,App Store browse,1
+2026-12-28,懸賞カレンダー,discovery,Impression,App Store search,4
+2026-12-28,高速料金計算 - マップから検索,discovery,Impression,App Store browse,6
+2026-12-28,高速料金計算 - マップから検索,discovery,Impression,App Store search,61
+2026-12-28,高速料金計算 - マップから検索,discovery,Page view,App referrer,3
+2026-12-28,高速料金計算 - マップから検索,discovery,Tap,App Store browse,3
+2026-12-29,HYGames,discovery,Impression,App Store search,13
+2026-12-29,TOSHES,discovery,Impression,App Store search,2
+2026-12-29,コンビニ新商品スワイプ,discovery,Impression,App Store browse,1
+2026-12-29,コンビニ新商品スワイプ,discovery,Impression,App Store search,15
+2026-12-29,万能計算機@ 式が見れる電卓,discovery,Impression,App Store browse,1
+2026-12-29,万能計算機@ 式が見れる電卓,discovery,Impression,App Store search,33
+2026-12-29,懸賞カレンダー,discovery,Impression,App Store search,2
+2026-12-29,高速料金計算 - マップから検索,discovery,Impression,App Store browse,4
+2026-12-29,高速料金計算 - マップから検索,discovery,Impression,App Store search,39
+2026-12-29,高速料金計算 - マップから検索,discovery,Page view,App referrer,2
+2026-12-29,高速料金計算 - マップから検索,discovery,Tap,App Store browse,1
